@@ -1,0 +1,16 @@
+{
+  "name": "sql-assess",
+  "version": "1.0.0",
+  "description": "SQL Skills Assessment Platform",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "compression": "^1.7.5",
+    "express": "^4.21.2",
+    "uuid": "^11.1.0"
+  }
+}

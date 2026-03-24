@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL Assess - Candidate Skills Testing</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">🎯 SQL Assess</div>
+    <div class="nav-links">
+      <a href="#" data-view="dashboard" class="active">Dashboard</a>
+      <a href="#" data-view="challenges">Challenges</a>
+      <a href="#" data-view="candidates">Candidates</a>
+      <a href="#" data-view="assessments">Assessments</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Dashboard View -->
+    <section id="dashboard-view" class="view active">
+      <h1>Welcome to SQL Assess</h1>
+      <p class="subtitle">Test candidate SQL skills with real database challenges</p>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-challenges">-</div>
+          <div class="stat-label">Challenges</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-candidates">-</div>
+          <div class="stat-label">Candidates</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-assessments">-</div>
+          <div class="stat-label">Assessments</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-completed">-</div>
+          <div class="stat-label">Completed</div>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="action-buttons">
+          <button class="btn btn-primary" onclick="showCreateCandidate()">+ New Candidate</button>
+          <button class="btn btn-secondary" onclick="showCreateChallenge()">+ New Challenge</button>
+          <button class="btn btn-secondary" onclick="showCreateAssessment()">+ New Assessment</button>
+        </div>
+      </div>
+
+      <div class="recent-section">
+        <h2>Recent Assessments</h2>
+        <table class="data-table" id="recent-assessments">
+          <thead>
+            <tr>
+              <th>Candidate</th>
+              <th>Challenge</th>
+              <th>Status</th>
+              <th>Score</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Challenges View -->
+    <section id="challenges-view" class="view">
+      <div class="view-header">
+        <h1>Challenges</h1>
+        <button class="btn btn-primary" onclick="showCreateChallenge()">+ New Challenge</button>
+      </div>
+      <div id="challenges-list" class="card-grid"></div>
+    </section>
+
+    <!-- Candidates View -->
+    <section id="candidates-view" class="view">
+      <div class="view-header">
+        <h1>Candidates</h1>
+        <button class="btn btn-primary" onclick="showCreateCandidate()">+ New Candidate</button>
+      </div>
+      <table class="data-table" id="candidates-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Assessments</th>
+            <th>Created</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Assessments View -->
+    <section id="assessments-view" class="view">
+      <div class="view-header">
+        <h1>Assessments</h1>
+        <button class="btn btn-primary" onclick="showCreateAssessment()">+ New Assessment</button>
+      </div>
+      <table class="data-table" id="assessments-table">
+        <thead>
+          <tr>
+            <th>Candidate</th>
+            <th>Challenge</th>
+            <th>Status</th>
+            <th>Score</th>
+            <th>Started</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Take Assessment View -->
+    <section id="assessment-view" class="view">
+      <div class="assessment-header">
+        <button class="btn btn-ghost" onclick="showView('dashboard')">← Back</button>
+        <h2 id="assessment-title">SQL Challenge</h2>
+        <div class="timer" id="assessment-timer"></div>
+      </div>
+      
+      <div class="assessment-content">
+        <div class="challenge-panel">
+          <h3>Challenge</h3>
+          <p id="challenge-description"></p>
+          
+          <h4>Database Schema</h4>
+          <pre id="schema-info" class="schema-box"></pre>
+        </div>
+        
+        <div class="editor-panel">
+          <div class="editor-header">
+            <span>SQL Editor</span>
+            <button class="btn btn-small" onclick="runQuery()">▶ Run Query</button>
+          </div>
+          <textarea id="sql-editor" class="sql-editor" placeholder="Write your SQL query here..."></textarea>
+        </div>
+        
+        <div class="results-panel">
+          <h4>Results</h4>
+          <div id="query-results" class="results-box"></div>
+        </div>
+        
+        <div class="action-bar">
+          <button class="btn btn-secondary" onclick="runQuery()">▶ Test Query</button>
+          <button class="btn btn-primary" onclick="submitAssessment()">Submit Assessment</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title"></h2>
+        <button class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
